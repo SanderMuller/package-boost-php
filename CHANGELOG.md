@@ -139,12 +139,6 @@ If your `composer.json` requires boost-core below `^0.20`, bump it:
 
 ```bash
 composer require sandermuller/boost-core:^0.20
-
-
-
-
-
-
 ```
 #### `withTags()` is now array-typed
 
@@ -159,12 +153,6 @@ Update your `boost.php` (or `.config/boost.php`) to pass an array:
 +        Tag::Php,
 +        'release-automation',
 +    ]);
-
-
-
-
-
-
 ```
 Only `withTags()` callers using the variadic form need the change —
 `withAgents()`, `withAllowedVendors()`, `withExcludedSkills()`,
@@ -201,13 +189,6 @@ If your `composer.json` requires boost-core below `^0.18`, bump it:
 
 ```bash
 composer require sandermuller/boost-core:^0.18
-
-
-
-
-
-
-
 ```
 Already on `boost-core ^0.18` or later? No action needed. See
 [UPGRADING.md](https://github.com/sandermuller/package-boost-php/blob/main/UPGRADING.md)
@@ -365,20 +346,6 @@ Consumers on `boost-core ^0.12` must bump:
 
 ```bash
 composer require sandermuller/boost-core:^0.13
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 Full note: [UPGRADING.md](https://github.com/sandermuller/package-boost-php/blob/main/UPGRADING.md) 0.14 → 0.15.
 
@@ -405,21 +372,6 @@ Consumers on `boost-core ^0.10` or `^0.11` must bump:
 
 ```bash
 composer require sandermuller/boost-core:^0.12
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 boost-core 0.12.0 ships markerless agent-guidance files — `CLAUDE.md` / `AGENTS.md` are now wholesale boost-owned and regenerated in full each sync (no `<!-- boost-core:guidelines -->` markers), with an empty-assembly guard that never blanks a non-empty guidance file. On your first `boost sync` against 0.12 the marker comments are stripped from tracked guidance files; the guideline content is preserved. See boost-core's own UPGRADING.md for details.
 
@@ -470,23 +422,6 @@ No code or API changes in this package — `BoostBaseCommand` remains the only b
 
 ```bash
 composer require sandermuller/boost-core:^0.10
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 If you were already on `boost-core ^0.10`, no action is required.
 
@@ -517,24 +452,6 @@ No code or API changes in this package — `BoostBaseCommand` is the only boost-
 
 ```bash
 composer require sandermuller/boost-core:^0.9
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 If you were already on `boost-core ^0.9`, no action is required.
 
@@ -618,28 +535,6 @@ This narrows `package-boost-php`'s scope to what it owns uniquely: package-autho
 
 ```bash
 composer require --dev "sandermuller/boost-skills:^1.6"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 Then add `'sandermuller/boost-skills'` to `withAllowedVendors([...])` and `'release-automation'` to `withTags(...)` in your `boost.php`. Full migration note + overlap-window `withExcludedSkills` workaround in [UPGRADING.md](https://github.com/sandermuller/package-boost-php/blob/main/UPGRADING.md).
 
@@ -712,31 +607,6 @@ Widens the `sandermuller/boost-core` constraint to `^0.7`. boost-core 0.7.0 is b
   
   ```php
   ->withTags('release-automation')
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   Consumers who don't get nothing — the guideline never enters their CLAUDE.md / AGENTS.md. The `foundation` guideline stays untagged and always ships.
   
@@ -770,32 +640,6 @@ See [UPGRADING.md](UPGRADING.md) for the full 0.6 → 0.7 migration.
         "post-install-cmd": ["SanderMuller\\BoostCore\\Scripts\\BoostAutoSync::run"],
         "post-update-cmd": ["SanderMuller\\BoostCore\\Scripts\\BoostAutoSync::run"]
     }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     ```
     A dependency's `post-install-cmd` does not fire in a consuming project — only the root package's scripts run — so this must live in your `composer.json`. Otherwise, run `vendor/bin/boost sync` yourself (e.g. in CI). `BOOST_SKIP_AUTOSYNC=1` disables the callback.
     
@@ -821,32 +665,6 @@ See [UPGRADING.md](UPGRADING.md) for the full 0.6 → 0.7 migration.
   
   ```php
   ->withTags('boost-extension')
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   ```
   The other four skills — `readme`, `release-notes`, `upgrading`, `lean-dist` — stay untagged and continue shipping to every consumer, unchanged. Rationale: the two extension skills are only actionable for packages that themselves ship boost-core skills or `FileEmitter`s; tagging lets every other package author opt out of guidance they can't use. Run `composer boost:tags` to see the tags declared by installed skills.
   
