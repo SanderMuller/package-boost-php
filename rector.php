@@ -1,54 +1,14 @@
-<?php
+<?php declare(strict_types=1);
 
-declare(strict_types=1);
+use Pest\Rector\Rules\ToBeTrueNotFalseRector;
+use SanderMuller\RectorPreset\Preset;
 
-use Rector\Caching\ValueObject\Storage\FileCacheStorage;
-use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
-use Rector\Config\RectorConfig;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
-use Rector\Php81\Rector\FuncCall\NullToStrictStringFuncCallArgRector;
-use Rector\Privatization\Rector\ClassMethod\PrivatizeFinalClassMethodRector;
-use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
-use RectorPest\Rules\ToBeTrueNotFalseRector;
-use RectorPest\Set\PestSetList;
-
-return RectorConfig::configure()
-    ->withCache(
-        cacheDirectory: './.cache/rector',
-        cacheClass: FileCacheStorage::class,
-        containerCacheDirectory: './.cache/rectorContainer',
-    )
-    ->withPaths([
-        __DIR__ . '/src',
-        __DIR__ . '/tests',
-    ])
-    ->withImportNames()
-    ->withFluentCallNewLine()
-    ->withParallel(300, 15, 15)
-    ->withMemoryLimit('3G')
-    ->withPhpSets(php83: true)
-    ->withPreparedSets(
-        deadCode: true,
-        codeQuality: true,
-        codingStyle: true,
-        typeDeclarations: true,
-        typeDeclarationDocblocks: true,
-        privatization: true,
-        instanceOf: true,
-        earlyReturn: true,
-    )
-    ->withSets([
-        PestSetList::PEST_40,
-        PestSetList::PEST_CODE_QUALITY,
-    ])
+// sandermuller/rector-preset owns paths, cache, sets and skips; add only project
+// rules and skips. Never call withCache(); turn a preset set off with a
+// Preset::package() parameter. See vendor/sandermuller/rector-preset/README.md.
+return Preset::package()
+    ->withPhpSets(php84: true)
     ->withSkip([
-        NullToStrictStringFuncCallArgRector::class,
-        AddArrowFunctionReturnTypeRector::class,
-        InlineArrayReturnAssignRector::class,
-        PrivatizeFinalClassMethodRector::class,
-        RemoveUselessParamTagRector::class,
-        RemoveUselessReturnTagRector::class,
         // toBeFalse/toBeTrue are strict (===); rewriting `not->toBeFalse()`
         // to `toBeTrue()` is wrong for non-boolean expected values (e.g.
         // strpos() results, which are int|false).

@@ -3,6 +3,7 @@
 use SanderMuller\BoostCore\Config\BoostConfig;
 use SanderMuller\BoostCore\Enums\Agent;
 use SanderMuller\BoostCore\Enums\Tag;
+use SanderMuller\BoostCore\Skills\Remote\RemoteSkillSource;
 
 /**
  * boost-core configuration.
@@ -23,12 +24,18 @@ return BoostConfig::configure()
         'sandermuller/boost-core',
         'sandermuller/boost-skills',
         'sandermuller/package-boost-php',
-        'stolt/lean-package-validator',
+        'stolt/php-lean',
     ])
     ->withTags([
+        'voice',
         Tag::Php,
         Tag::Github,
         Tag::Pest,
         'release-automation',
         'boost-extension',
+    ])
+    ->withRemoteSkills([
+        RemoteSkillSource::githubPath('cloudflare/security-audit-skill', 'c1c8a8c1471069fb0e188eeaff69b8e8db6564a8', [
+            'security-audit' => 'skills/security-audit',
+        ]),
     ]);

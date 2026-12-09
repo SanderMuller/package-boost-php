@@ -1,22 +1,27 @@
-.agents/ export-ignore
-.ai/ export-ignore
-.cache/ export-ignore
-.claude/ export-ignore
-.cursor/ export-ignore
-.cursorrules export-ignore
-.editorconfig export-ignore
-.gitattributes export-ignore
-.github/ export-ignore
-.gitignore export-ignore
-.junie/ export-ignore
-.kiro/ export-ignore
-.windsurfrules export-ignore
-AGENTS.md export-ignore
-CHANGELOG.md export-ignore
-CLAUDE.md export-ignore
-GEMINI.md export-ignore
-composer.lock export-ignore
-phpstan.neon.dist export-ignore
-phpunit.xml export-ignore
-pint.json export-ignore
-tests/ export-ignore
+.agents
+.ai
+.cache
+.claude
+.config
+.cursor
+.cursorrules
+.editorconfig
+.gitattributes
+.github
+.gitignore
+.junie
+.kiro
+.lpv
+.windsurfrules
+AGENTS.md
+CHANGELOG.md
+CLAUDE.md
+GEMINI.md
+composer.lock
+overview.png
+phpstan-baseline.neon
+phpstan.neon.dist
+phpunit.xml
+pint.json
+rector.php
+tests

@@ -26,7 +26,7 @@ ends up in the Composer archive. Neither overlaps with `laravel/boost`.
 
 | Command | Purpose |
 |---|---|
-| `vendor/bin/package-boost-php lean` | Check that `.gitattributes` excludes non-shipping paths (tests, fixtures, CI configs, `.ai/`). Wraps `stolt/lean-package-validator` |
+| `vendor/bin/package-boost-php lean` | Check that `.gitattributes` excludes non-shipping paths (tests, fixtures, CI configs, `.ai/`). Wraps `stolt/php-lean lint` |
 | `vendor/bin/package-boost-php gitattributes` | Maintain the `# >>> package-boost (managed) >>>` block. Foreign lines added by other tools are preserved |
 
 **Two guidelines.**
@@ -56,7 +56,7 @@ vendor/bin/package-boost-php gitattributes   # write the managed block
 vendor/bin/package-boost-php lean            # confirm the archive is lean
 ```
 
-PHP 8.3+. `sandermuller/boost-core` and `stolt/lean-package-validator` come in transitively — do not require them separately. The auto-sync callback lives under this package's own namespace, so your `composer.json` never names the engine.
+PHP 8.4+. `sandermuller/boost-core` and `stolt/php-lean` come in transitively. Do not require boost-core separately: the auto-sync callback lives under this package's own namespace, so your `composer.json` never names the engine.
 
 The minimum `boost.php` is one agent plus this package in the allowlist:
 

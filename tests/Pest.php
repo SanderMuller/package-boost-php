@@ -6,6 +6,10 @@ use PHPUnit\Framework\TestCase;
 
 pest()->extend(TestCase::class)->in('Unit');
 
+// Tia (test impact analysis) runs only the tests a change touched.
+// locally() turns it off on CI and for any run with --ci.
+pest()->tia()->locally();
+
 /**
  * Run $fn against a fresh, uniquely-named temp directory, removing it
  * (and its contents) afterwards even if the test fails. The callback

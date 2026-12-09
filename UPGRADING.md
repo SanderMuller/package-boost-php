@@ -2,6 +2,30 @@
 
 Breaking changes per major/minor bump.
 
+## 1.0 → 1.1
+
+### PHP 8.4 required
+
+`require.php` moves from `^8.3` to `^8.4`. On PHP 8.3, Composer keeps
+resolving the 1.0.x line, so nothing breaks there; you only stop receiving
+new releases until you move to PHP 8.4.
+
+### `stolt/php-lean` replaces `stolt/lean-package-validator`
+
+`stolt/lean-package-validator` is abandoned. `lean` now runs
+`vendor/bin/php-lean lint`. The command name, its options and its exit
+codes do not change.
+
+- **The validator no longer comes in transitively.** A composer script
+  that calls `vendor/bin/lean-package-validator validate` stops working.
+  Change it to `vendor/bin/php-lean lint`; php-lean has no `validate`
+  command.
+- **Remove `stolt/lean-package-validator` from your own `require-dev`.**
+  It shares the `Stolt\LeanPackage` namespace with php-lean. With both
+  installed, one loads the other's classes and its commands fail, for
+  example with `The "align-export-ignores" option does not exist.`
+- **php-lean requires `ext-mbstring`.**
+
 ## 0.20 → 1.0
 
 First SemVer-stable release. The public surface declared in

@@ -20,7 +20,7 @@ Both are `(Composer\Script\Event): void`. New parameters on a stable method are 
 The command names, their documented options, and the exit-code contract (`0` ok, `1` failure) are stable. Human-readable output text is NOT a contract.
 
 - **`gitattributes`** — maintain the managed block in `.gitattributes`. Options: `--check` (report drift without writing; non-zero exit if the file would change), `--working-dir`/`-d` (project root). Preserves foreign lines added by other tools.
-- **`lean`** — validate that `.gitattributes` excludes non-shipping paths from the published archive (wraps `stolt/lean-package-validator`). Options: `--working-dir`/`-d`.
+- **`lean`** — validate that `.gitattributes` excludes non-shipping paths from the published archive (wraps `stolt/php-lean`'s `lint` command). Options: `--working-dir`/`-d`.
 
 These commands are built on boost-core's `BoostBaseCommand` `@api` extension point (the `addWorkingDirOption` / `resolveProjectRoot` helpers); the command CLASSES themselves are `@internal` — the invocation contract above is the frozen surface, not the PHP types.
 
@@ -42,3 +42,9 @@ The skills and guidelines under `resources/boost/` (discovered by boost-core at 
 ## Deprecation policy
 
 A stable (`@api`) element is deprecated before it is removed: marked `@deprecated` in PHPDoc — and, where it has a runtime code path, emitting `E_USER_DEPRECATED` — in a MINOR release, then removed no earlier than the next MAJOR. Deprecations are listed under `### Deprecated` in `CHANGELOG.md` so they surface in release notes.
+
+## Removed APIs
+
+<!-- Track removed APIs here so consumers know what was removed when. Example:
+- `2.0.0` — Removed `OldClass::oldMethod()`. Migrate to `NewClass::newMethod()`.
+-->

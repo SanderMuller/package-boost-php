@@ -28,13 +28,20 @@ to hand-maintain in this skill:
   complete export-ignore set the validator checks: the managed AI/agent
   entries above plus dev tooling, tests, and lock files (`tests/`,
   `composer.lock`, `phpstan.neon.dist`, `pint.json`, …). Edit `.lpv`, not
-  a list here.
+  a list here. Each line is a bare glob: no `export-ignore` suffix and no
+  trailing `/` on a folder (`tests`, not `tests/`). List `.lpv` itself,
+  so the check also catches a missing `.lpv export-ignore` line.
 
 ## Verifying
 
 Run `vendor/bin/package-boost-php lean` (this package) or directly via
-`vendor/bin/lean-package-validator validate`. Both check the
-`.gitattributes` against `.lpv` rules.
+`vendor/bin/php-lean lint`. Both check the `.gitattributes` against
+`.lpv` rules.
+
+Without a `.lpv`, php-lean falls back to its PHP preset. The preset
+reports every managed-block line for a path that does not exist
+(`.cursor/`, `GEMINI.md`, …) as wrong, so `lean` fails on most repos.
+Add a `.lpv` before you wire `lean` into CI.
 
 Add to CI:
 
@@ -51,8 +58,8 @@ Two distinct tools, two roles — don't conflate them:
   managed block. This is what actually makes the archive lean; you run
   it during setup and whenever a new top-level path needs excluding.
   Baseline, not optional.
-- `vendor/bin/package-boost-php lean` (the `stolt/lean-package-validator`
-  wrapper) only *checks* that the block stays complete. It is opt-in:
+- `vendor/bin/package-boost-php lean` (the `stolt/php-lean` wrapper)
+  only *checks* that the block stays complete. It is opt-in:
   wire it into CI if you want enforcement, but a package whose managed
   block is correct ships lean whether or not the validator ever runs.
   There is no default `.lpv` / composer-script wiring — add it only if
@@ -67,6 +74,10 @@ redundant-but-harmless, not a missing requirement.
 - Editing `.gitattributes` outside the managed block to add boost-managed
   entries — package-boost will rewrite the block on next sync
 - Forgetting `export-ignore` on a new top-level dir → users get bloat
+- Keeping `stolt/lean-package-validator` installed next to `stolt/php-lean`.
+  Both use the `Stolt\LeanPackage` namespace, so one loads the other's
+  classes and its commands fail, for example with `The
+  "align-export-ignores" option does not exist.` Remove the validator.
 - Mixing `export-ignore` with diff/merge attributes on the same line
   (works, but visually noisy; separate the concerns)
 
