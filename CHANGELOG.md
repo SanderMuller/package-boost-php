@@ -5,7 +5,36 @@ All notable changes to `sandermuller/package-boost-php` will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/sandermuller/package-boost-php/compare/1.0.0...HEAD)
+## [Unreleased](https://github.com/sandermuller/package-boost-php/compare/1.1.0...HEAD)
+
+## [1.1.0](https://github.com/sandermuller/package-boost-php/compare/1.0.0...1.1.0) - 2026-12-09
+
+<!-- verified-sha: d61bd2495c19b1b0ee321a09540099af77002dc8 -->
+
+## Breaking
+
+- Required PHP 8.4 or later. On PHP 8.3, Composer keeps resolving the 1.0.x line.
+- Replaced `stolt/lean-package-validator` with `stolt/php-lean`. The validator no longer comes in transitively, so change scripts that call it:
+  ```bash
+  # before
+  vendor/bin/lean-package-validator validate
+  # after
+  vendor/bin/php-lean lint
+  ```
+- Remove `stolt/lean-package-validator` from your own `require-dev`. It shares php-lean's `Stolt\LeanPackage` namespace, and with both installed their commands fail.
+- Installs now require `ext-mbstring`, which `stolt/php-lean` needs.
+
+## Changed
+
+- `lean` now runs `php-lean lint`. Its name, options and exit codes are unchanged.
+- The `lean-dist` skill now documents the `.lpv` format and `php-lean lint`.
+- Dropped `overview.png` (1.1 MB) from the Composer archive.
+
+## Fixed
+
+- Fixed `lean` failing with `The "align-export-ignores" option does not exist.` when `stolt/php-lean` was installed.
+
+**Full changelog:** https://github.com/SanderMuller/package-boost-php/compare/1.0.0...1.1.0
 
 ## [1.0.0](https://github.com/sandermuller/package-boost-php/compare/0.20.0...1.0.0) - 2026-06-05
 
