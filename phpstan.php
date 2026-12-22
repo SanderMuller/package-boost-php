@@ -10,7 +10,4 @@ return Preset::package()
             'no_empty_on_object' => true,
         ],
     ])
-    ->withIgnoredError(identifier: 'new.internalClass', paths: ['tests/*'], reportUnmatched: false)
-    ->withIgnoredError(identifier: 'property.notFound', paths: ['tests/*'], reportUnmatched: false)
-    ->withIgnoredError(identifier: 'method.nonObject', paths: ['tests/*'], reportUnmatched: false)
     ->build();
